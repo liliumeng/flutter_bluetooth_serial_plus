@@ -1,0 +1,46 @@
+group 'com.angie.flutterbluetoothserialplus'
+version '1.0.0'
+
+
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+      dependencies {
+       classpath 'com.android.tools.build:gradle:8.1.1'
+    }
+}
+rootProject.allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+apply plugin: 'com.android.library'
+android {
+    namespace 'com.angie.flutterbluetoothserialplus'
+    compileSdk 36
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    defaultConfig {
+        minSdk 21
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+    lint {
+        disable 'InvalidPackage'
+    }
+}
+
+// Muestra el detalle de cualquier API obsoleta en lugar de la nota generica
+// "Some input files use or override a deprecated API".
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs << '-Xlint:deprecation'
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'androidx.core:core:1.16.0'
+}
